@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Planets - 太阳系探索</title>
+    <link rel="stylesheet" href="css/style.css">
+    <meta name="description" content="一个使用 Three.js 构建的交互式 3D 太阳系探索网页">
+    <meta name="keywords" content="太阳系,行星,Three.js,3D,WebGL,探索">
+</head>
+<body>
+    <div id="loading">
+        <div class="loading-text">正在加载太阳系...</div>
+        <div class="loading-progress">
+            <div class="loading-bar"></div>
+        </div>
+    </div>
+    
+    <div id="container"></div>
+    
+    <div id="ui">
+        <div id="header">
+            <h1 class="title">PLANETS</h1>
+            <p class="subtitle">探索我们的太阳系</p>
+        </div>
+        
+        <div class="nav-menu">
+            <div class="nav-item" data-planet="sun" title="太阳">☀️</div>
+            <div class="nav-item" data-planet="mercury" title="水星">☿</div>
+            <div class="nav-item" data-planet="venus" title="金星">♀</div>
+            <div class="nav-item" data-planet="earth" title="地球">🌍</div>
+            <div class="nav-item" data-planet="mars" title="火星">♂</div>
+            <div class="nav-item" data-planet="jupiter" title="木星">♃</div>
+            <div class="nav-item" data-planet="saturn" title="土星">♄</div>
+        </div>
+        
+        <div id="controls">
+            <button class="control-btn" onclick="resetCamera()">重置视角</button>
+            <button class="control-btn" onclick="toggleOrbit()">切换轨道</button>
+            <button class="control-btn" onclick="toggleAnimation()">暂停/继续</button>
+        </div>
+        
+        <div id="planet-info">
+            <button id="close-btn" onclick="hidePlanetInfo()">&times;</button>
+            <div class="planet-name" id="planet-name"></div>
+            <div class="planet-description" id="planet-description"></div>
+            <div class="planet-details">
+                <div class="detail-item">
+                    <div class="detail-label">直径</div>
+                    <div class="detail-value" id="planet-diameter"></div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-label">距离太阳</div>
+                    <div class="detail-value" id="planet-distance"></div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-label">公转周期</div>
+                    <div class="detail-value" id="planet-period"></div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-label">表面温度</div>
+                    <div class="detail-value" id="planet-temperature"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="tooltip" id="tooltip"></div>
+    
+    <!-- Three.js 库 -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <!-- Three.js 控制器 -->
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+    <!-- Three.js GLTF 加载器 -->
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+    <!-- 主要脚本 -->
+    <script src="js/main.js"></script>
+</body>
+</html>
